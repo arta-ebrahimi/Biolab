@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BioLab | آزمایشگاه مجازی زیست‌شناسی</title>
+  <meta name="description" content="BioLab، آزمایشگاه مجازی زیست‌شناسی برای دانش‌آموزان پایه هشتم: آزمایش‌های تعاملی اناتومی تعاملی بدن و ۱۵ آزمایشگاه اندام‌ها.">
+  <meta name="theme-color" content="#1d7a52">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <!-- فونت وزیرمتن (در صورت نبود اینترنت، فونت‌های پیش‌فرض سیستم جایگزین می‌شوند) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">پرش به محتوای اصلی</a>
+
+  <!-- ===== سرصفحه و ناوبری ===== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#/" data-scroll="top" aria-label="BioLab، بازگشت به صفحه اصلی">
+        <img src="assets/icons/logo.svg" alt="" width="40" height="40">
+        <span class="brand-text">
+          <strong>BioLab</strong>
+          <small>آزمایشگاه مجازی زیست‌شناسی</small>
+        </span>
+      </a>
+
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="باز و بسته کردن منو" aria-expanded="false" aria-controls="main-nav">
+        <span class="nav-toggle-open" data-icon="menu"></span>
+        <span class="nav-toggle-close" data-icon="close"></span>
+      </button>
+
+      <nav id="main-nav" class="main-nav" aria-label="ناوبری اصلی">
+        <a href="#/" data-scroll="top">خانه</a>
+        <a href="#/" data-scroll="experiments">آزمایش‌ها</a>
+        <a href="#/" data-scroll="categories">دسته‌بندی‌ها</a>
+        <a href="#/" data-scroll="about">درباره آزمایشگاه</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+
+    <!-- ===== نمای صفحه اصلی ===== -->
+    <div id="home-view">
+
+      <!-- معرفی آزمایشگاه و جست‌وجو -->
+      <section class="hero" id="top" aria-labelledby="hero-title">
+        <div class="container hero-grid">
+          <div class="hero-text">
+            <span class="badge"><span data-icon="flask"></span> ویژه دانش‌آموزان پایه هشتم</span>
+            <h1 id="hero-title">به آزمایشگاه مجازی <span class="accent">زیست‌شناسی</span> خوش آمدید</h1>
+            <p class="lead">
+              در BioLab می‌توانید روی اندام‌های بدن کلیک کنید و آزمایش‌های زیست‌شناسی را خودتان انجام دهید: نور چشم را تغییر دهید،
+              ضربان قلب و تنفس را تنظیم کنید و پیام عصبی را در یک نورون دنبال کنید. هر آزمایش توضیح علمی و خودآزمایی دارد.
+            </p>
+
+            <form class="search-box" id="search-form" role="search">
+              <label class="sr-only" for="search-input">جست‌وجوی آزمایش‌ها</label>
+              <span class="search-icon" data-icon="search"></span>
+              <input id="search-input" type="search" placeholder="جست‌وجوی آزمایش؛ مثلاً: قلب، چشم، عصب..." autocomplete="off">
+              <button type="submit" class="btn btn-primary">جست‌وجو</button>
+            </form>
+
+            <div class="hero-actions">
+              <a class="btn btn-outline" href="#/" data-scroll="experiments">مشاهده همه آزمایش‌ها</a>
+              <a class="btn btn-ghost" href="#/" data-scroll="about">درباره آزمایشگاه</a>
+            </div>
+          </div>
+
+          <div class="hero-visual" id="hero-anatomy" aria-label="اناتومی تعاملی بدن انسان"></div>
+        </div>
+      </section>
+
+      <!-- آمار آزمایشگاه -->
+      <section class="container stats" aria-label="آمار آزمایشگاه">
+        <ul class="stats-grid">
+          <li class="stat">
+            <strong id="stat-experiments">–</strong>
+            <span>آزمایش تعاملی در دسترس</span>
+          </li>
+          <li class="stat">
+            <strong id="stat-categories">–</strong>
+            <span>موضوع زیست‌شناسی</span>
+          </li>
+          <li class="stat">
+            <strong id="stat-sections">–</strong>
+            <span>بخش آموزشی در هر آزمایش</span>
+          </li>
+        </ul>
+      </section>
+
+      <!-- دسته‌بندی آزمایش‌ها -->
+      <section class="section" id="categories" aria-labelledby="categories-title">
+        <div class="container">
+          <div class="section-head">
+            <h2 id="categories-title">دسته‌بندی آزمایش‌ها</h2>
+            <p>موضوع مورد علاقه‌تان را انتخاب کنید تا آزمایش‌های مرتبط با آن نمایش داده شود.</p>
+          </div>
+          <div class="category-grid" id="category-grid"></div>
+        </div>
+      </section>
+
+      <!-- آزمایش‌های پیشنهادی -->
+      <section class="section section-soft" id="featured" aria-labelledby="featured-title">
+        <div class="container">
+          <div class="section-head">
+            <h2 id="featured-title">آزمایش‌های پیشنهادی</h2>
+            <p>برای شروع، این آزمایش‌ها را امتحان کنید.</p>
+          </div>
+          <div class="card-grid" id="featured-grid"></div>
+        </div>
+      </section>
+
+      <!-- فهرست آزمایش‌ها با فیلتر و جست‌وجو -->
+      <section class="section" id="experiments" aria-labelledby="experiments-title">
+        <div class="container">
+          <div class="section-head">
+            <h2 id="experiments-title">همه آزمایش‌ها</h2>
+            <p>با فیلتر موضوع یا کادر جست‌وجو، آزمایش مورد نظر را پیدا کنید.</p>
+          </div>
+
+          <div class="results-bar">
+            <div class="chips" id="filter-chips" role="group" aria-label="فیلتر بر اساس موضوع"></div>
+            <p class="results-count" id="results-count" role="status" aria-live="polite"></p>
+          </div>
+
+          <div class="card-grid" id="experiment-grid"></div>
+
+          <div class="empty-state" id="empty-state" hidden>
+            <span data-icon="search"></span>
+            <h3>آزمایشی پیدا نشد</h3>
+            <p>عبارت دیگری را جست‌وجو کنید یا فیلترها را پاک کنید.</p>
+            <button type="button" class="btn btn-outline" id="clear-filters">پاک کردن جست‌وجو و فیلترها</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- درباره آزمایشگاه -->
+      <section class="section section-soft" id="about" aria-labelledby="about-title">
+        <div class="container about-grid">
+          <div>
+            <div class="section-head section-head-start">
+              <h2 id="about-title">درباره آزمایشگاه BioLab</h2>
+            </div>
+            <p>
+              BioLab یک آزمایشگاه مجازی برای یادگیری زیست‌شناسی پایه هشتم است. در این‌جا لازم نیست نگران خراب شدن وسایل باشید؛
+              هرچه می‌خواهید امتحان کنید، آزمایش را دوباره انجام دهید و نتیجه را همان لحظه ببینید.
+            </p>
+            <p>
+              هر آزمایش شش بخش دارد: هدف، وسایل و متغیرها، روش انجام کار، مشاهده نتایج، توضیح علمی و جمع‌بندی؛ و در پایان یک خودآزمایی کوتاه.
+              شبیه‌سازی‌ها ساده‌شده و آموزشی‌اند و جایگزین آزمایش واقعی یا ابزارهای پزشکی نیستند.
+            </p>
+            <p class="teacher-tip">
+              <strong>پیشنهاد برای کلاس درس:</strong>
+              پیش از حرکت دادن اسلایدر، از دانش‌آموزان بخواهید نتیجه را پیش‌بینی کنند و سپس با مشاهده مقایسه کنند.
+            </p>
+          </div>
+
+          <ul class="about-list">
+            <li><span class="about-icon" data-icon="flask"></span><div><strong>آزمایش‌های تعاملی</strong><p>با اسلایدر و دکمه‌ها متغیرها را تغییر دهید و نتیجه را زنده ببینید.</p></div></li>
+            <li><span class="about-icon" data-icon="book"></span><div><strong>توضیح علمی ساده</strong><p>متن‌ها مناسب سطح دانش‌آموزان پایه هشتم نوشته شده‌اند.</p></div></li>
+            <li><span class="about-icon" data-icon="grid"></span><div><strong>قابل توسعه</strong><p>آزمایش تازه با ثبت یک داده و یک شبیه‌سازی به آزمایشگاه اضافه می‌شود.</p></div></li>
+            <li><span class="about-icon" data-icon="check"></span><div><strong>بدون نیاز به نصب</strong><p>فقط با مرورگر اجرا می‌شود و به سرور نیاز ندارد.</p></div></li>
+          </ul>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===== نمای صفحه آزمایش (با جاوااسکریپت پر می‌شود) ===== -->
+    <div id="experiment-view" hidden></div>
+  </main>
+
+  <!-- ===== فوتر ===== -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="brand brand-light">
+          <img src="assets/icons/logo.svg" alt="" width="40" height="40">
+          <span class="brand-text"><strong>BioLab</strong><small>آزمایشگاه مجازی زیست‌شناسی</small></span>
+        </div>
+        <p>محیطی امن و تعاملی برای انجام آزمایش‌های زیست‌شناسی در کلاس و خانه.</p>
+      </div>
+      <div>
+        <h2 class="footer-title">دسترسی سریع</h2>
+        <ul class="footer-links">
+          <li><a href="#/" data-scroll="top">خانه</a></li>
+          <li><a href="#/" data-scroll="categories">دسته‌بندی‌ها</a></li>
+          <li><a href="#/" data-scroll="experiments">آزمایش‌ها</a></li>
+          <li><a href="#/" data-scroll="about">درباره آزمایشگاه</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="footer-title">آزمایش‌ها</h2>
+        <ul class="footer-links" id="footer-experiments"></ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© <span id="footer-year"></span> BioLab. ساخته شده توسط آرتا ابراهیمی.</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <noscript>
+    <p class="noscript">برای استفاده از BioLab باید جاوااسکریپت مرورگر فعال باشد.</p>
+  </noscript>
+
+  <!-- ترتیب بارگذاری مهم است: داده‌ها ← شبیه‌سازی‌ها ← برنامه -->
+  <script src="js/experiments.js"></script>
+  <script src="js/experiments-extra.js"></script>
+  <script src="js/simulations.js"></script>
+  <script src="js/simulations-extra.js"></script>
+  <script src="js/simulations-organs.js"></script>
+  <script src="js/anatomy.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
