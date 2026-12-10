@@ -1008,3 +1008,59 @@ input[type="range"] { flex: 1; min-width: 0; height: 28px; accent-color: var(--g
 .organ-card[data-organ="spinal-cord"] .oc-svg { transform: rotate(90deg) scale(.9); }
 .oc-labs { font-weight: 600; color: #1f7a45; }
 .organ-card[data-organ="spinal-cord"] .oc-svg path, .organ-card[data-organ="spinal-cord"] .oc-svg line { stroke-width: 10; }
+
+
+/* ---------- فهرست افقی اندام‌ها ---------- */
+.organ-directory-section {
+  padding-top: 2.2rem;
+  padding-bottom: 2.6rem;
+}
+.organ-rail {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  padding: 5px 2px 16px;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  scrollbar-color: var(--green-300) transparent;
+}
+.organ-rail-card {
+  flex: 0 0 154px;
+  min-height: 154px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px;
+  color: var(--text);
+  text-decoration: none;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 17px;
+  box-shadow: var(--shadow-sm);
+  scroll-snap-align: start;
+  transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+.organ-rail-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--green-500);
+  box-shadow: var(--shadow-md);
+  text-decoration: none;
+}
+.organ-rail-icon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: var(--green-50);
+  font-size: 27px;
+}
+.organ-rail-card strong { font-size: .98rem; }
+.organ-rail-card small { color: var(--muted); font-size: .82rem; }
+@media (max-width: 640px) {
+  .organ-rail-card { flex-basis: 138px; min-height: 140px; }
+  .organ-directory-section { padding-top: 1.4rem; }
+}

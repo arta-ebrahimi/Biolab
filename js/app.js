@@ -123,6 +123,26 @@
     }).join('');
   }
 
+
+  function renderOrganRail() {
+    const host = $('#organ-rail');
+    if (!host || !B.getOrgans) return;
+    const symbols = {
+      brain:'🧠', eyes:'👁️', 'spinal-cord':'🧬', trachea:'🫁', lungs:'🫁',
+      diaphragm:'〰️', heart:'❤️', liver:'🟤', stomach:'🟠', kidneys:'🫘',
+      'large-intestine':'〰️', 'small-intestine':'🌀', bladder:'💧',
+      ears:'👂', nose:'👃', mouth:'🦷', esophagus:'↕️', pancreas:'🧪'
+    };
+    host.innerHTML = B.getOrgans().map(function (organ) {
+      const labs = B.labsForOrgan ? B.labsForOrgan(organ.id) : [];
+      return '<a class="organ-rail-card" href="#/organ/' + organ.id + '">' +
+        '<span class="organ-rail-icon" aria-hidden="true">' + (symbols[organ.id] || '🔬') + '</span>' +
+        '<strong>' + organ.name + '</strong>' +
+        '<small>' + (labs.length ? B.fa(labs.length) + ' آزمایش' : 'معرفی اندام') + '</small>' +
+        '</a>';
+    }).join('');
+  }
+
   function renderFeatured() {
     const featured = B.getExperiments().filter(function (e) { return e.featured; });
     $('#featured-grid').innerHTML = featured.map(cardHTML).join('');
@@ -521,6 +541,7 @@
     renderStats();
     renderCategories();
     renderFeatured();
+    renderOrganRail();
     renderChips();
     renderExperimentGrid();
     renderFooter();
