@@ -136,11 +136,38 @@
     host.innerHTML = B.getOrgans().map(function (organ) {
       const labs = B.labsForOrgan ? B.labsForOrgan(organ.id) : [];
       return '<a class="organ-rail-card" href="#/organ/' + organ.id + '">' +
-        '<span class="organ-rail-icon" aria-hidden="true">' + (symbols[organ.id] || '🔬') + '</span>' +
+        '<span class="organ-rail-icon organ-icon-' + organ.id + '" aria-hidden="true">' + (symbols[organ.id] || '🔬') + '</span>' +
         '<strong>' + organ.name + '</strong>' +
         '<small>' + (labs.length ? B.fa(labs.length) + ' آزمایش' : 'معرفی اندام') + '</small>' +
         '</a>';
     }).join('');
+    // حرکت خودکار نوار؛ با تعامل کاربر متوقف می‌شود و پس از مکث کوتاه ادامه می‌یابد.
+    if (!host.dataset.autoBound) {
+      host.dataset.autoBound = '1';
+      let paused = false, direction = 1, frame = 0, resumeTimer;
+      const pause = function () { paused = true; clearTimeout(resumeTimer); };
+      const resume = function () { clearTimeout(resumeTimer); resumeTimer = setTimeout(function () { paused = false; }, 1800); };
+      host.addEventListener('mouseenter', pause);
+      host.addEventListener('mouseleave', resume);
+      host.addEventListener('focusin', pause);
+      host.addEventListener('focusout', resume);
+      host.addEventListener('pointerdown', pause);
+      host.addEventListener('pointerup', resume);
+      host.addEventListener('wheel', pause, { passive: true });
+      const tick = function () {
+        if (!paused && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          const end = host.scrollWidth - host.clientWidth;
+          if (end > 0) {
+            host.scrollLeft += direction * 0.55;
+            if (host.scrollLeft >= end - 1) direction = -1;
+            if (host.scrollLeft <= 1) direction = 1;
+          }
+        }
+        frame = requestAnimationFrame(tick);
+      };
+      frame = requestAnimationFrame(tick);
+      window.addEventListener('pagehide', function () { cancelAnimationFrame(frame); clearTimeout(resumeTimer); }, { once: true });
+    }
   }
 
   function renderFeatured() {
