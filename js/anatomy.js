@@ -327,18 +327,49 @@
   /* ---------- نمایش در صفحه اصلی ---------- */
   B.mountAnatomy = function (host) {
     if (!host) return null;
+    const cards = ORGANS.map(function (o) {
+      const labs = labsFor(o);
+      return '<a class="organ-card" href="#/organ/' + o.id + '" data-organ="' + o.id + '" data-system="' + o.system + '">' +
+        '<span class="oc-icon"><svg class="oc-svg" role="img" aria-label="' + o.name + '" data-shape="' + o.id + '">' + o.shape + '</svg></span>' +
+        '<span class="oc-name">' + o.name + '</span>' +
+        '<span class="oc-sys">' + systemName(o.system) + '</span>' +
+        '<span class="oc-labs">' + (labs.length ? B.fa(labs.length) + ' آزمایش' : 'به‌زودی') + '</span>' +
+        '</a>';
+    }).join('');
     host.innerHTML =
-      '<div class="anatomy-card">' +
+      '<div class="anatomy-card organ-cards">' +
       '<div class="chips" data-an="chips" role="group" aria-label="فیلتر اندام‌ها بر اساس دستگاه"></div>' +
-      '<div class="anatomy-body"><div class="an-svg" data-an="svg"></div><div class="an-info" data-an="info" aria-live="polite"></div></div>' +
-      '<p class="control-hint">روی هر اندام کلیک کنید تا وارد آزمایشگاه همان اندام شوید؛ همهٔ آزمایش‌های آن اندام آنجا کنار هم است. تصویر شماتیک است.</p>' +
+      '<div class="organ-card-grid" data-an="grid">' + cards + '</div>' +
+      '<p class="control-hint">یک اندام را انتخاب کنید تا وارد آزمایشگاهش شوید.</p>' +
       '</div>';
-    return createAnatomy({
-      svgHost: host.querySelector('[data-an="svg"]'),
-      chipsHost: host.querySelector('[data-an="chips"]'),
-      infoHost: host.querySelector('[data-an="info"]'),
-      enter: true
+
+    /* هر آیکون را دور شکل خودش قاب می‌گیریم (شکل‌ها در دستگاه مختصات کل بدن کشیده شده‌اند) */
+    host.querySelectorAll('svg.oc-svg').forEach(function (svg) {
+      try {
+        const bb = svg.getBBox();
+        const side = Math.max(bb.width, bb.height, 30) + 6;
+        const cx = bb.x + bb.width / 2, cy = bb.y + bb.height / 2;
+        svg.setAttribute('viewBox', (cx - side / 2) + ' ' + (cy - side / 2) + ' ' + side + ' ' + side);
+      } catch (e) { svg.setAttribute('viewBox', '0 0 260 560'); }
     });
+
+    const chipsHost = host.querySelector('[data-an="chips"]');
+    const grid = host.querySelector('[data-an="grid"]');
+    const chips = [{ id: 'all', name: 'همهٔ اندام‌ها' }].concat(SYSTEMS);
+    chipsHost.innerHTML = chips.map(function (c, i) {
+      return '<button type="button" class="chip' + (i === 0 ? ' is-active' : '') + '" data-sys="' + c.id + '" aria-pressed="' + (i === 0) + '">' + c.name + '</button>';
+    }).join('');
+    chipsHost.addEventListener('click', function (e) {
+      const btn = e.target.closest('button[data-sys]');
+      if (!btn) return;
+      chipsHost.querySelectorAll('button').forEach(function (b) {
+        const on = b === btn; b.classList.toggle('is-active', on); b.setAttribute('aria-pressed', on);
+      });
+      grid.querySelectorAll('.organ-card').forEach(function (c) {
+        c.hidden = btn.dataset.sys !== 'all' && c.dataset.system !== btn.dataset.sys;
+      });
+    });
+    return { grid: grid };
   };
 
   /* ---------- شبیه‌سازی آزمایش «اناتومی» با آزمون ---------- */

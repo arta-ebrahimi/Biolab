@@ -984,3 +984,27 @@ input[type="range"] { flex: 1; min-width: 0; height: 28px; accent-color: var(--g
 .heart-stage { padding-bottom: 1rem; }
 /* عددهای محور نمودار خواناتر */
 .e-tick { font-size: 13px; fill: #4a5a53; font-weight: 500; }
+
+/* ===== کارت‌های اندام در صفحهٔ اصلی ===== */
+.organ-cards .chips { margin-bottom: .9rem; }
+.organ-card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: .7rem; }
+.organ-card { display: flex; flex-direction: column; align-items: flex-start; gap: .2rem; padding: .8rem; background: #fff; border: 1px solid #dbe6e0; border-radius: 16px; text-decoration: none; color: inherit; box-shadow: 0 1px 2px rgba(20,60,40,.05); transition: transform .18s, box-shadow .18s, border-color .18s; }
+.organ-card[hidden] { display: none; }
+.organ-card:hover, .organ-card:focus-visible { transform: translateY(-3px); border-color: var(--green-600, #2e9e5b); box-shadow: 0 8px 20px -8px rgba(20,90,55,.35); outline: none; }
+.oc-icon { display: grid; place-items: center; width: 100%; height: 76px; border-radius: 12px; background: linear-gradient(160deg, #f1f8f4, #e6f1ec); margin-bottom: .35rem; }
+.oc-svg { width: 62px; height: 62px; overflow: visible; }
+.oc-svg .shape { stroke: rgba(40,20,20,.25); stroke-width: 1.2; }
+.oc-name { font-weight: 700; font-size: 1rem; color: #17382a; }
+.oc-sys { font-size: .74rem; color: #3b6e92; background: #eaf3fb; border-radius: 999px; padding: .05rem .5rem; }
+.oc-labs { font-size: .78rem; color: #55655d; line-height: 1.6; }
+.organ-card:hover .oc-svg { animation: ocPop .5s ease; }
+@keyframes ocPop { 40% { transform: scale(1.18) rotate(-4deg); } }
+.organ-card[data-organ="lungs"] .oc-svg .shape { transform-box: fill-box; transform-origin: center; animation: ocBreathe 4s ease-in-out infinite; }
+@keyframes ocBreathe { 50% { transform: scale(1.1); } }
+@media (max-width: 640px) { .organ-card-grid { grid-template-columns: repeat(2, 1fr); } .oc-labs { font-size: .74rem; } }
+@media (prefers-reduced-motion: reduce) { .organ-card:hover .oc-svg, .organ-card[data-organ="lungs"] .oc-svg .shape { animation: none; } }
+
+.oc-svg { width: 70px; height: 70px; }
+.organ-card[data-organ="spinal-cord"] .oc-svg { transform: rotate(90deg) scale(.9); }
+.oc-labs { font-weight: 600; color: #1f7a45; }
+.organ-card[data-organ="spinal-cord"] .oc-svg path, .organ-card[data-organ="spinal-cord"] .oc-svg line { stroke-width: 10; }
