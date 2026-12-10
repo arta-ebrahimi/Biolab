@@ -979,7 +979,6 @@
 
   /* ---------- ثبت شبیه‌سازی‌ها ---------- */
   BioLab.registerSimulation('pupil', createPupilSimulation);
-  BioLab.registerSimulation('vision', createPupilSimulation);
   BioLab.registerSimulation('heartbeat', createHeartSimulation);
   BioLab.registerSimulation('reflex-arc', createNerveSimulation);
 })(window);

@@ -132,41 +132,6 @@
       role: 'ادرار را موقتاً نگه می‌دارد. دیوارهٔ ماهیچه‌ای و کشسان آن با پر شدن بزرگ می‌شود و هنگام ادرار کردن منقبض می‌شود.',
       fact: 'ظرفیت مثانهٔ بزرگسال حدود ۴۰۰ تا ۶۰۰ میلی‌لیتر است.',
       shape: '<ellipse class="shape" cx="130" cy="322" rx="11" ry="9" fill="#e6c35c"/>'
-    },
-    {
-      id: 'ears', name: 'گوش‌ها', system: 'senses',
-      location: 'دو طرف سر.',
-      role: 'صدا را دریافت می‌کنند. گوش بیرونی و میانی لرزش‌ها را منتقل می‌کنند و در گوش داخلی، حلزون آن‌ها را به پیام عصبی تبدیل می‌کند.',
-      fact: 'بخش‌هایی از گوش داخلی در حفظ تعادل بدن هم نقش دارند.',
-      shape: '<path class="line-shape" d="M104 35 Q92 31 94 47 Q95 58 104 55 M156 35 Q168 31 166 47 Q165 58 156 55" fill="none" stroke="#d99aa8" stroke-width="4" stroke-linecap="round"/>'
-    },
-    {
-      id: 'nose', name: 'بینی', system: 'senses',
-      location: 'در مرکز صورت.',
-      role: 'هوا را عبور می‌دهد، آن را گرم و مرطوب می‌کند و ذره‌های درشت را می‌گیرد. گیرنده‌های بویایی در بخش بالایی حفرهٔ بینی بوها را تشخیص می‌دهند.',
-      fact: 'بویایی و چشایی با همکاری یکدیگر در تشخیص مزهٔ غذا نقش دارند.',
-      shape: '<path class="line-shape" d="M130 42 L125 58 Q130 63 135 58" fill="none" stroke="#c58f80" stroke-width="3" stroke-linecap="round"/>'
-    },
-    {
-      id: 'mouth', name: 'دهان', system: 'digestive',
-      location: 'در بخش پایینی صورت.',
-      role: 'غذا را با دندان‌ها خرد می‌کند و با بزاق مخلوط می‌کند. گوارش نشاسته با کمک آنزیم آمیلاز بزاق آغاز می‌شود.',
-      fact: 'زبان به جابه‌جایی غذا و تشخیص مزه‌ها کمک می‌کند.',
-      shape: '<path class="line-shape" d="M120 68 Q130 73 140 68" fill="none" stroke="#c95e6a" stroke-width="3" stroke-linecap="round"/>'
-    },
-    {
-      id: 'esophagus', name: 'مری', system: 'digestive',
-      location: 'از حلق تا معده، پشت نای.',
-      role: 'با حرکت‌های موجی ماهیچه‌ای (حرکات کرمی)، لقمه را به سمت معده می‌راند.',
-      fact: 'برای انتقال غذا در مری، نیروی جاذبه به‌تنهایی کافی نیست؛ حرکات ماهیچه‌ای نقش اصلی دارند.',
-      shape: '<path class="line-shape" d="M130 105 Q127 145 130 176" fill="none" stroke="#d6a06d" stroke-width="5" stroke-linecap="round"/>'
-    },
-    {
-      id: 'pancreas', name: 'لوزالمعده', system: 'digestive',
-      location: 'پشت معده و نزدیک ابتدای رودهٔ باریک.',
-      role: 'آنزیم‌های گوارشی به رودهٔ باریک می‌فرستد و هورمون‌هایی مانند انسولین و گلوکاگون در تنظیم قند خون نقش دارند.',
-      fact: 'لوزالمعده هم در گوارش و هم در تنظیم قند خون نقش دارد.',
-      shape: '<path class="shape" d="M105 245 Q118 236 132 241 Q145 237 157 245 Q145 253 130 250 Q116 255 105 245Z" fill="#d9a36c"/>'
     }
   ];
 
@@ -200,11 +165,7 @@
   }
 
   /* آزمایشگاه‌های هر اندام: از organId آزمایش‌ها + نگاشت اندام‌های هم‌خانواده */
-  const EXTRA_LABS = {
-    trachea: ['breathing'], diaphragm: ['breathing'], lungs: ['breathing'],
-    ears: ['hearing'], nose: ['smell'], mouth: ['mouth-digestion'],
-    esophagus: ['peristalsis'], pancreas: ['pancreas-enzymes']
-  };
+  const EXTRA_LABS = { trachea: ['breathing'], diaphragm: ['breathing'], lungs: ['breathing'] };
   function labsFor(o) {
     const ids = {};
     B.getExperiments().forEach(function (e) { if (e.organId === o.id && e.id !== 'anatomy') ids[e.id] = true; });

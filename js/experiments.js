@@ -535,21 +535,9 @@
     ]
   };
 
-  /* آزمایش دید: بررسی مسیر ورود نور و نقش مردمک در دیدن */
-  const visionExperiment = Object.assign({}, pupilExperiment, {
-    id: 'vision', title: 'آزمایش دید', featured: false,
-    summary: 'مسیر نور در چشم را بررسی کنید و با تغییر روشنایی، واکنش مردمک را ببینید.',
-    keywords: ['دید', 'بینایی', 'چشم', 'نور', 'شبکیه', 'مردمک'],
-    lesson: Object.assign({}, pupilExperiment.lesson, {
-      goal: 'بررسی مسیر عبور نور از بخش‌های چشم و آشنایی با نقش مردمک در تنظیم نور ورودی.',
-      method: ['مدل چشم را مشاهده کنید و مسیر نور از قرنیه تا شبکیه را دنبال کنید.', 'شدت نور را کم و زیاد کنید و تغییر اندازهٔ مردمک را ببینید.', 'توضیح دهید چرا در روشنایی زیاد مردمک کوچک‌تر می‌شود.'],
-      conclusion: 'نور پس از عبور از قرنیه و مردمک و عدسی به شبکیه می‌رسد. مردمک با تغییر اندازه، مقدار نور ورودی را تنظیم می‌کند.'
-    })
-  });
-
   /* ثبت آزمایش‌ها؛ خطای یک آزمایش نباید بقیه را از کار بیندازد */
   [
-    anatomyExperiment, pupilExperiment, visionExperiment, heartExperiment, neuronExperiment,
+    anatomyExperiment, pupilExperiment, heartExperiment, neuronExperiment,
     reflexExperiment, reactionExperiment, breathingExperiment, enzymeExperiment
   ].forEach(function (exp) {
     try {
