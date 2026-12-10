@@ -568,7 +568,7 @@
       phaseEl.setAttribute('fill', inhale ? '#1d7a52' : '#3b82c4');
 
       const lungVol = FRC + vol * s;
-      setText('phase', inhale ? 'دم (دیافراگم پایین می‌رود)' : 'بازدم (دیافراگم بالا می‌رود)');
+      setText('phase', inhale ? 'دم (دیافراگم به پایین می‌آید)' : 'بازدم (دیافراگم به بالا برمی‌گردد)');
       setText('lung', fa(Math.round(lungVol / 10) * 10) + ' mL');
       setText('count', fa(Math.floor(cum)));
 
