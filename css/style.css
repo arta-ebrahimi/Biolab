@@ -1042,3 +1042,32 @@ button.organ-card { font: inherit; text-align: start; cursor: pointer; }
 .od-labs strong { width: 100%; }
 @media (max-width: 640px) { .organ-dialog[open] { grid-template-columns: 1fr; } .od-svg { max-width: 150px; } .hero-mosaic { gap: .5rem; } }
 @media (prefers-reduced-motion: reduce) { .organ-dialog[open], .hm-cell { animation: none; transition: none; } }
+
+/* ===== آمار و آزمایشگاه مدل‌محور ===== */
+.stats-grid { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 760px) {
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .stat + .stat { border-inline-start: 0; border-top: 0; }
+  .stat:nth-child(even) { border-inline-start: 1px solid var(--border); }
+  .stat:nth-child(n+3) { border-top: 1px solid var(--border); }
+}
+.ml-stage { display: grid; gap: 1rem; padding: 1rem; justify-items: center; }
+.ml-art { width: min(100%, 230px); transition: filter .3s; }
+.ml-svg { width: 100%; }
+.ml-art.is-pulsing .ml-svg { animation: mlPulse var(--spd, 1s) ease-in-out infinite; transform-origin: center; }
+@keyframes mlPulse { 50% { transform: scale(var(--amp, 1.06)); } }
+.ml-bars { width: 100%; display: grid; gap: .6rem; }
+.ml-chart-wrap, .ml-table-wrap { margin-top: .9rem; overflow-x: auto; }
+.ml-chart { width: 100%; max-width: 420px; background: #fff; border: 1px solid #dbe6e0; border-radius: 12px; }
+.ml-table { width: 100%; border-collapse: collapse; font-size: .82rem; text-align: center; }
+.ml-table caption { font-weight: 700; margin-bottom: .3rem; text-align: start; }
+.ml-table th, .ml-table td { border: 1px solid #dbe6e0; padding: .3rem .4rem; }
+.ml-table th { background: #eef7f1; font-weight: 600; }
+.result-message.tone-warn { color: #9a4b00; background: #fff4e0; border-radius: 10px; padding: .5rem .7rem; }
+.result-message.tone-ok { color: #1a6b3f; }
+@media (prefers-reduced-motion: reduce) { .ml-art.is-pulsing .ml-svg { animation: none; } }
+.ml-meter { width: 100%; font-size: .9rem; }
+.ml-meter > span { display: block; margin-bottom: .25rem; }
+.ml-track { height: 10px; border-radius: 6px; background: #e3eee8; overflow: hidden; }
+.ml-track i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #2e9e5b, #1f7a45); transition: width .25s; }
+.lab-stage:has(.ml-stage) { min-height: 0; }

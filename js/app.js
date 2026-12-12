@@ -107,7 +107,8 @@
   function renderStats() {
     $('#stat-experiments').textContent = B.fa(B.getExperiments().length);
     $('#stat-categories').textContent = B.fa(B.getCategories().length);
-    $('#stat-sections').textContent = B.fa(6);
+    $('#stat-organs').textContent = B.fa(B.getOrgans ? B.getOrgans().length : 0);
+    $('#stat-sections').textContent = B.fa(B.getExperiments().reduce(function (n, e) { return n + (e.quiz ? e.quiz.length : 0); }, 0));
   }
 
   function renderCategories() {
