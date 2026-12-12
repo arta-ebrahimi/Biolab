@@ -25,7 +25,9 @@
     { id: 'respiratory', name: 'دستگاه تنفس' },
     { id: 'circulatory', name: 'دستگاه گردش خون' },
     { id: 'digestive', name: 'دستگاه گوارش' },
-    { id: 'excretory', name: 'دستگاه دفع ادرار' }
+    { id: 'excretory', name: 'دستگاه دفع ادرار' },
+    { id: 'endocrine', name: 'غدد درون‌ریز' },
+    { id: 'skin', name: 'پوست و پوشش' }
   ];
   const systemName = function (id) {
     const s = SYSTEMS.find(function (x) { return x.id === id; });
@@ -133,6 +135,15 @@
       fact: 'ظرفیت مثانهٔ بزرگسال حدود ۴۰۰ تا ۶۰۰ میلی‌لیتر است.',
       shape: '<ellipse class="shape" cx="130" cy="322" rx="11" ry="9" fill="#e6c35c"/>'
     }
+    ,{ id: 'ear', name: 'گوش', system: 'senses', location: 'دو طرف سر؛ بخش اصلی آن درون استخوان گیجگاهی است.', role: 'موج‌های صوتی از مجرای گوش به پردهٔ صماخ می‌رسند و سه استخوانچه آن‌ها را تقویت می‌کنند. حلزون گوش ارتعاش را به پیام عصبی تبدیل می‌کند و مجاری نیم‌دایره‌ای تعادل بدن را حس می‌کنند.', fact: 'کوچک‌ترین استخوان بدن، یعنی رکاب، در گوش میانی است و کمتر از ۴ میلی‌متر اندازه دارد.', shape: '' }
+    ,{ id: 'nose', name: 'بینی', system: 'respiratory', location: 'در میانهٔ صورت، بالای دهان.', role: 'هوای دمی را گرم، مرطوب و تمیز می‌کند. گیرنده‌های بویایی در سقف حفرهٔ بینی مولکول‌های بو را تشخیص می‌دهند و پیام را به مغز می‌فرستند.', fact: 'انسان می‌تواند هزاران بوی مختلف را از هم تشخیص دهد.', shape: '' }
+    ,{ id: 'tongue', name: 'زبان', system: 'digestive', location: 'در کف دهان.', role: 'ماهیچه‌ای است که غذا را هنگام جویدن جابه‌جا می‌کند و به بلع و تکلم کمک می‌کند. جوانه‌های چشایی روی آن طعم‌های شیرین، شور، ترش، تلخ و اومامی را حس می‌کنند.', fact: 'جوانه‌های چشایی تقریباً هر ۱۰ تا ۱۴ روز تجدید می‌شوند.', shape: '' }
+    ,{ id: 'skin', name: 'پوست', system: 'skin', location: 'سراسر سطح بدن.', role: 'بزرگ‌ترین اندام بدن است. بیرونی‌ترین لایه (اپیدرم) سد محافظ است، لایهٔ درم گیرنده‌های لمس و درد، رگ و غدهٔ عرق دارد و لایهٔ زیرین چربی ذخیره می‌کند. پوست دمای بدن را نیز تنظیم می‌کند.', fact: 'سلول‌های بیرونی پوست مدام می‌ریزند و تقریباً هر یک ماه پوست تازه جایگزین می‌شود.', shape: '' }
+    ,{ id: 'esophagus', name: 'مری', system: 'digestive', location: 'پشت نای، از گلو تا معده.', role: 'لولهٔ ماهیچه‌ای که غذای جویده‌شده را با حرکات موجی (حرکات دودی) به معده می‌رساند؛ حتی در حالت وارونه هم غذا را پایین می‌برد.', fact: 'طول مری حدود ۲۵ سانتی‌متر است و غذا چند ثانیه‌ای در آن حرکت می‌کند.', shape: '' }
+    ,{ id: 'pancreas', name: 'لوزالمعده', system: 'digestive', location: 'پشت معده، کنار ابتدای روده باریک.', role: 'شیرهٔ گوارشی پر از آنزیم برای گوارش کربوهیدرات، پروتئین و چربی به روده می‌ریزد. جزایر آن هورمون‌های انسولین و گلوکاگون را می‌سازند که قند خون را تنظیم می‌کنند.', fact: 'لوزالمعده هم غدهٔ برون‌ریز است و هم درون‌ریز.', shape: '' }
+    ,{ id: 'gallbladder', name: 'کیسهٔ صفرا', system: 'digestive', location: 'زیر کبد، سمت راست شکم.', role: 'صفرای ساخته‌شده در کبد را ذخیره و غلیظ می‌کند. هنگام ورود غذای چرب به روده، صفرا را آزاد می‌کند تا چربی‌ها را به قطره‌های ریز تبدیل کند.', fact: 'کیسهٔ صفرا حدود ۵۰ میلی‌لیتر ظرفیت دارد.', shape: '' }
+    ,{ id: 'spleen', name: 'طحال', system: 'circulatory', location: 'سمت چپ بالای شکم، پشت معده.', role: 'گلبول‌های قرمز فرسوده را از خون جدا می‌کند، بخشی از خون را ذخیره می‌کند و با سلول‌های ایمنی در مقابله با میکروب‌ها کمک می‌کند.', fact: 'زندگی بدون طحال ممکن است، اما بدن در برابر برخی عفونت‌ها آسیب‌پذیرتر می‌شود.', shape: '' }
+    ,{ id: 'thyroid', name: 'تیروئید', system: 'endocrine', location: 'جلوی گردن، زیر حنجره.', role: 'غده‌ای پروانه‌ای‌شکل که هورمون‌هایی می‌سازد که سرعت سوخت‌وساز سلول‌ها را تنظیم می‌کنند. برای ساخت این هورمون‌ها به ید نیاز دارد.', fact: 'نمک یددار برای پیشگیری از کم‌کاری تیروئید مصرف می‌شود.', shape: '' }
   ];
 
   const organById = function (id) {
@@ -140,32 +151,47 @@
   };
   B.getOrgans = function () { return ORGANS.slice(); };
 
-  /* ---------- رسم بدن ---------- */
-  function bodySvg() {
-    const limb = function (d, w) {
-      return '<path d="' + d + '" fill="none" stroke="#c9d6d0" stroke-width="' + (w + 3) + '" stroke-linecap="round" stroke-linejoin="round"/>' +
-        '<path d="' + d + '" fill="none" stroke="#f4f7f6" stroke-width="' + w + '" stroke-linecap="round" stroke-linejoin="round"/>';
-    };
-    const organs = ORGANS.map(function (o) {
-      return '<g class="organ" data-organ="' + o.id + '" data-system="' + o.system + '" tabindex="0" role="button" aria-label="' + o.name + '">' +
-        '<title>' + o.name + '</title>' + o.shape + '</g>';
-    }).join('');
-
-    return '<svg class="body-svg" viewBox="0 0 260 560" role="group" aria-label="پیکر شماتیک انسان؛ روی هر اندام کلیک کنید">' +
-      limb('M82 112 L60 200 L50 286', 22) + limb('M178 112 L200 200 L210 286', 22) +
-      '<circle cx="49" cy="298" r="10" fill="#f4f7f6" stroke="#c9d6d0" stroke-width="2.5"/><circle cx="211" cy="298" r="10" fill="#f4f7f6" stroke="#c9d6d0" stroke-width="2.5"/>' +
-      limb('M114 326 L110 440 L108 530', 34) + limb('M146 326 L150 440 L152 530', 34) +
-      '<ellipse cx="100" cy="542" rx="17" ry="7" fill="#f4f7f6" stroke="#c9d6d0" stroke-width="2.5"/><ellipse cx="160" cy="542" rx="17" ry="7" fill="#f4f7f6" stroke="#c9d6d0" stroke-width="2.5"/>' +
-      '<rect x="118" y="72" width="24" height="32" rx="8" fill="#f4f7f6" stroke="#c9d6d0" stroke-width="2.5"/>' +
-      '<path d="M84 104 Q104 96 120 98 L140 98 Q156 96 176 104 Q188 110 188 128 L186 250 Q186 292 176 316 Q170 336 160 338 L100 338 Q90 336 84 316 Q74 292 74 250 L72 128 Q72 110 84 104Z" fill="#f4f7f6" stroke="#c9d6d0" stroke-width="2.5"/>' +
-      '<ellipse cx="130" cy="42" rx="27" ry="33" fill="#f4f7f6" stroke="#c9d6d0" stroke-width="2.5"/>' +
-      '<path d="M101 316 Q104 300 124 316 M159 316 Q156 300 136 316" fill="none" stroke="#e6c35c" stroke-width="2.5" stroke-linecap="round" pointer-events="none" transform="translate(0 0)"/>' +
-      '<path d="M101 280 Q104 300 124 314 M159 280 Q156 300 136 314" fill="none" stroke="#e6c35c" stroke-width="2.5" stroke-linecap="round" pointer-events="none"/>' +
-      organs + '</svg>';
+  /* ---------- تصویر اندام‌ها (SVG با سایه‌روشن و برجستگی) ---------- */
+  const W = '#fff';
+  const ART = {
+    brain: ['#f7c1c9', '#c26b7c', '<path d="M50 19C38 11 19 19 18 38c-1 8 3 14 8 17-1 9 7 15 15 13 3 6 12 9 18 5 6 4 15 1 18-5 8 2 16-4 15-13 5-3 9-9 8-17C81 19 62 11 50 19Z" fill="url(#F)"/><path d="M50 20v46M30 30c6 4 10 2 14 8M70 30c-6 4-10 2-14 8M26 48c7-2 11 2 17 0M74 48c-7-2-11 2-17 0M36 60c5-3 8 0 12-2M64 60c-5-3-8 0-12-2" stroke="#a84e63" stroke-width="2" fill="none" stroke-linecap="round" opacity=".75"/><path d="M42 74c4 8 12 8 16 0v10c0 4-16 4-16 0Z" fill="#e8a0ae" stroke="#a84e63" stroke-width="1"/><ellipse cx="38" cy="28" rx="10" ry="5" fill="' + W + '" opacity=".3"/>'],
+    eyes: ['#ffffff', '#cfd8dc', '<circle cx="50" cy="50" r="31" fill="url(#F)"/><path d="M21 44c8-10 18-13 29-13" stroke="#d96a6a" stroke-width=".8" fill="none" opacity=".6"/><circle cx="50" cy="50" r="17" fill="#2f8f6a"/><circle cx="50" cy="50" r="15" fill="none" stroke="#1d6a4c" stroke-width="2.5" stroke-dasharray="1.5 2"/><circle cx="50" cy="50" r="7.5" fill="#101820"/><ellipse cx="43" cy="42" rx="5" ry="3.2" fill="' + W + '" opacity=".85"/>'],
+    'spinal-cord': ['#fdf3d4', '#d9b45a', '<g fill="url(#F)" stroke="#b3903f" stroke-width="1">' + [8, 22, 36, 50, 64, 78].map(function (y) { return '<rect x="32" y="' + y + '" width="36" height="11" rx="5"/>'; }).join('') + '</g><rect x="45" y="6" width="10" height="88" rx="5" fill="#f1d77a" stroke="#b3903f"/><path d="M45 20h-14M55 34h14M45 48h-14M55 62h14M45 76h-14" stroke="#e0b94c" stroke-width="2.5" stroke-linecap="round"/>'],
+    trachea: ['#d5e2ec', '#8fa7b8', '<path d="M50 8v36M50 44 30 66M50 44l20 22" stroke="url(#F)" stroke-width="15" stroke-linecap="round" fill="none"/><g stroke="#6e8798" stroke-width="2" stroke-linecap="round">' + [12, 20, 28, 36].map(function (y) { return '<path d="M43 ' + y + 'h14"/>'; }).join('') + '</g><path d="M46 10v32" stroke="' + W + '" stroke-width="2.5" opacity=".5"/>'],
+    lungs: ['#fbc9d1', '#d97a8c', '<path d="M47 24C32 18 17 36 15 62c-1 17 5 27 17 25 10-2 15-10 15-22Z" fill="url(#F)"/><path d="M53 24c15-6 30 12 32 38 1 17-5 27-17 25-10-2-15-10-15-22Z" fill="url(#F)"/><path d="M50 10v30M50 30 36 44M50 30l14 14M36 44l-9 14M64 44l9 14" stroke="#b9c8d3" stroke-width="3.5" stroke-linecap="round" fill="none"/><ellipse cx="30" cy="46" rx="6" ry="12" fill="' + W + '" opacity=".28"/>'],
+    diaphragm: ['#e9a0a0', '#a74a4a', '<path d="M10 70C16 30 84 30 90 70C70 58 30 58 10 70Z" fill="url(#F)"/><path d="M22 62c14-8 42-8 56 0" stroke="#fff" stroke-width="2" opacity=".35" fill="none"/><path d="M50 40v18M36 44l4 14M64 44l-4 14" stroke="#8c3737" stroke-width="1.5" opacity=".6"/><path d="M10 70C30 58 70 58 90 70L88 80C70 70 30 70 12 80Z" fill="#c26a6a"/>'],
+    heart: ['#f0757b', '#a8232e', '<path d="M38 24c0-9 8-12 12-8l6 10c8-6 18-4 20 6 4 16-10 40-30 58C30 80 12 58 18 40c3-8 14-10 20-16Z" fill="url(#F)"/><path d="M38 24c-4-12-1-18 4-18M56 26c4-8 10-12 14-10" stroke="#d94b58" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M42 6c-3-1-6 0-6 3M70 16c3 1 5 3 5 6" stroke="#5b8bd9" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M30 44c0 12 8 22 14 28" stroke="#fff" stroke-width="3" opacity=".3" fill="none" stroke-linecap="round"/><path d="M55 40c4 8 3 18-3 28" stroke="#8c1b25" stroke-width="2" opacity=".5" fill="none"/>'],
+    liver: ['#c9755f', '#7a2e22', '<path d="M8 40C26 22 62 20 90 36c4 16-8 36-30 40C40 80 14 68 8 40Z" fill="url(#F)"/><path d="M52 24c2 12 0 30-6 50" stroke="#6a241a" stroke-width="2" opacity=".6" fill="none"/><path d="M20 38c14-8 30-10 44-8" stroke="' + W + '" stroke-width="3" opacity=".3" fill="none" stroke-linecap="round"/><ellipse cx="66" cy="66" rx="8" ry="6" fill="#5c8a3c"/>'],
+    stomach: ['#f2b38f', '#c4705a', '<path d="M40 12c6-4 12 0 11 8l-2 10c18 2 36 14 36 36 0 14-12 22-28 22-22 0-38-16-34-40 1-10 8-16 14-18Z" fill="url(#F)"/><path d="M40 12c-3 10-3 18 0 28" stroke="#d98a73" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M30 50c6-8 22-10 36-4M30 62c12-6 30-6 44 2" stroke="#9c4a38" stroke-width="1.6" opacity=".45" fill="none"/><path d="M30 38c8-6 16-6 24-4" stroke="' + W + '" stroke-width="3" opacity=".35" fill="none" stroke-linecap="round"/>'],
+    kidneys: ['#b8525c', '#6e1f2a', '<g fill="url(#F)"><path d="M32 12C14 12 8 34 14 54c4 14 16 20 24 14 4-4 0-10-3-16-2-6 0-12 4-16 4-6 2-20-7-24Z"/><path d="M68 12c18 0 24 22 18 42-4 14-16 20-24 14-4-4 0-10 3-16 2-6 0-12-4-16-4-6-2-20 7-24Z"/></g><path d="M36 38c-6 2-6 6-3 8M64 38c6 2 6 6 3 8" stroke="#e3c34f" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M36 50v36M64 50v36" stroke="#e3c34f" stroke-width="3" stroke-linecap="round"/><ellipse cx="22" cy="32" rx="4" ry="9" fill="' + W + '" opacity=".25"/>'],
+    'large-intestine': ['#e1a98a', '#a8664a', '<path d="M26 86V30c0-10 6-16 14-16h20c8 0 14 6 14 16v56" stroke="url(#F)" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" fill="none"/><g stroke="#8a4f38" stroke-width="2" opacity=".5">' + [26, 40, 54, 68].map(function (y) { return '<path d="M19 ' + y + 'h14M67 ' + y + 'h14"/>'; }).join('') + '<path d="M40 14v0M48 10h8M58 10h6"/></g>'],
+    'small-intestine': ['#f7bcae', '#d4796a', '<path d="M22 28C46 12 74 20 78 32c4 12-40 8-48 20-6 12 40 6 44 18 2 10-30 14-50 6" stroke="url(#F)" stroke-width="12" stroke-linecap="round" fill="none"/><path d="M22 28C46 12 74 20 78 32c4 12-40 8-48 20-6 12 40 6 44 18 2 10-30 14-50 6" stroke="' + W + '" stroke-width="2" stroke-linecap="round" fill="none" opacity=".35" transform="translate(0 -3)"/>'],
+    bladder: ['#f3d98a', '#c9a032', '<path d="M50 14c20 0 32 20 28 40-3 16-14 26-28 26S25 70 22 54C18 34 30 14 50 14Z" fill="url(#F)"/><path d="M40 14c-4-8-4-12-2-14M60 14c4-8 4-12 2-14" stroke="#e9c15a" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M50 80v14" stroke="#e9c15a" stroke-width="6" stroke-linecap="round"/><ellipse cx="38" cy="38" rx="6" ry="12" fill="' + W + '" opacity=".35"/>'],
+    ear: ['#f6cdb0', '#c98a68', '<path d="M52 8C26 6 14 28 22 50c4 10 10 14 8 26-2 10 10 18 20 12 8-5 4-14 12-22 14-14 18-42-10-58Z" fill="url(#F)"/><path d="M48 24C34 24 28 38 34 50c3 6 8 8 6 16" stroke="#b3704f" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M50 40c-6 0-8 8-4 12" stroke="#8c5238" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="62" cy="62" rx="3" ry="6" fill="#8c5238" opacity=".5"/>'],
+    nose: ['#f6cdb0', '#c98a68', '<path d="M50 10c-3 18-5 34-10 46-6 4-10 8-8 14 2 8 10 10 18 8 8 2 16 0 18-8 2-6-2-10-8-14-5-12-7-28-10-46Z" fill="url(#F)"/><ellipse cx="42" cy="72" rx="5" ry="3.5" fill="#6e3a28"/><ellipse cx="58" cy="72" rx="5" ry="3.5" fill="#6e3a28"/><path d="M48 14c-2 18-4 30-9 42" stroke="' + W + '" stroke-width="3" opacity=".35" fill="none" stroke-linecap="round"/>'],
+    tongue: ['#ee8f9a', '#b8404f', '<path d="M12 24c14-10 62-10 76 0 6 4 4 14 0 24-6 22-20 38-38 38S18 70 12 48C8 38 6 28 12 24Z" fill="url(#F)"/><path d="M50 22v50" stroke="#8c2f3b" stroke-width="2.5" stroke-linecap="round"/><g fill="#f9c1c8" opacity=".85">' + [[34, 38], [46, 34], [60, 38], [70, 46], [28, 52], [40, 50], [58, 52], [66, 60], [38, 62], [52, 64]].map(function (p) { return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="2.4"/>'; }).join('') + '</g>'],
+    skin: ['#f6d4b8', '#d9a07a', '<rect x="8" y="14" width="84" height="16" rx="3" fill="#f2c4a2"/><rect x="8" y="30" width="84" height="32" fill="url(#F)"/><rect x="8" y="62" width="84" height="26" rx="3" fill="#f6e3a0"/><path d="M30 6v60" stroke="#6b4a2c" stroke-width="2"/><path d="M62 30v14c0 6 8 6 8 12s-8 6-8 12" stroke="#4a79c4" stroke-width="3" fill="none"/><circle cx="76" cy="48" r="6" fill="#e8d36a" stroke="#c4aa3a"/><path d="M20 30v30" stroke="#e0a94a" stroke-width="2"/><path d="M8 14c10-6 20 6 30 0s20-6 30 0 16 4 24 0" stroke="#d9966c" stroke-width="2" fill="none"/>'],
+    esophagus: ['#f1b7a1', '#c0705a', '<path d="M50 6v22c0 8 12 10 12 22v36" stroke="url(#F)" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M50 6v22c0 8 12 10 12 22v36" stroke="#a95a46" stroke-width="2" stroke-dasharray="2 6" fill="none"/><path d="M45 10v18" stroke="' + W + '" stroke-width="3" opacity=".4" stroke-linecap="round"/><circle cx="54" cy="44" r="5" fill="#d9a05c"/>'],
+    pancreas: ['#f4cf8f', '#cf9a46', '<path d="M8 52C20 34 46 28 66 38c12-6 24-2 26 10 0 10-14 12-26 8-20 4-40 20-58 20-6-2-4-14 0-24Z" fill="url(#F)"/><path d="M16 56c20-10 44-14 70-8M24 62c18-8 36-12 52-8" stroke="#b5802e" stroke-width="1.6" opacity=".5" fill="none"/><g fill="#e87a3c" opacity=".85"><circle cx="40" cy="48" r="2.6"/><circle cx="58" cy="46" r="2.6"/><circle cx="74" cy="46" r="2.6"/></g><path d="M20 48c14-8 30-10 46-4" stroke="' + W + '" stroke-width="3" opacity=".4" fill="none" stroke-linecap="round"/>'],
+    gallbladder: ['#8fc46a', '#3f7a2a', '<path d="M50 10c18 0 28 20 22 40-4 14-14 26-22 26S32 64 28 50C22 30 32 10 50 10Z" fill="url(#F)"/><path d="M50 76v14l10 8" stroke="#6aa84a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><ellipse cx="40" cy="34" rx="5" ry="12" fill="' + W + '" opacity=".35"/>'],
+    spleen: ['#a85a8c', '#5e2250', '<path d="M30 18C60 6 82 28 78 56c-4 22-20 34-34 28C30 78 24 56 24 40c0-10 2-18 6-22Z" fill="url(#F)"/><path d="M34 30c10-4 22 2 28 14" stroke="' + W + '" stroke-width="3" opacity=".3" fill="none" stroke-linecap="round"/><path d="M40 70c6 4 14 2 20-6" stroke="#401636" stroke-width="2" opacity=".5" fill="none"/>'],
+    thyroid: ['#f0a5a0', '#bb5a58', '<path d="M50 40C42 14 14 14 14 44c0 18 14 28 24 22 4-4 4-12 12-12s8 8 12 12c10 6 24-4 24-22 0-30-28-30-36-4Z" fill="url(#F)"/><path d="M50 44v44" stroke="#aebfcc" stroke-width="12" stroke-linecap="round" opacity=".7"/><path d="M26 34c6-6 14-4 18 2" stroke="' + W + '" stroke-width="3" opacity=".4" fill="none" stroke-linecap="round"/>']
+  };
+  let uidN = 0;
+  /** رسم تصویر یک اندام؛ هر SVG گرادیان و سایهٔ مخصوص خودش را دارد */
+  function organArt(id, cls) {
+    const a = ART[id];
+    if (!a) return '';
+    const u = 'oa' + (++uidN);
+    return '<svg class="' + (cls || 'oa-svg') + '" viewBox="0 0 100 100" role="img" aria-label="تصویر ' + organById(id).name + '" xmlns="http://www.w3.org/2000/svg">' +
+      '<defs><radialGradient id="' + u + 'g" gradientUnits="userSpaceOnUse" cx="38" cy="30" r="90"><stop offset="0" stop-color="' + a[0] + '"/><stop offset="1" stop-color="' + a[1] + '"/></radialGradient>' +
+      '<filter id="' + u + 's" filterUnits="userSpaceOnUse" x="-10" y="-10" width="120" height="125"><feDropShadow dx="0" dy="3" stdDeviation="2.6" flood-color="#2a1a14" flood-opacity=".32"/></filter></defs>' +
+      '<g filter="url(#' + u + 's)">' + a[2].replace(/url\(#F\)/g, 'url(#' + u + 'g)') + '</g></svg>';
   }
+  B.organArt = organArt;
 
-  /* آزمایشگاه‌های هر اندام: از organId آزمایش‌ها + نگاشت اندام‌های هم‌خانواده */
-  const EXTRA_LABS = { trachea: ['breathing'], diaphragm: ['breathing'], lungs: ['breathing'] };
+  /* آزمایشگاه‌های هر اندام */
+  const EXTRA_LABS = { trachea: ['breathing'], diaphragm: ['breathing'], lungs: ['breathing'], gallbladder: ['bile-fat'], pancreas: ['enzyme'], nose: ['breathing'], esophagus: ['stomach-ph'] };
   function labsFor(o) {
     const ids = {};
     B.getExperiments().forEach(function (e) { if (e.organId === o.id && e.id !== 'anatomy') ids[e.id] = true; });
@@ -174,311 +200,108 @@
   }
   B.labsForOrgan = function (id) { const o = organById(id); return o ? labsFor(o) : []; };
 
-  /* ---------- هستهٔ اناتومی (قابل استفادهٔ مجدد) ---------- */
-  /**
-   * opts: { svgHost, chipsHost, infoHost, onPick(id) → true یعنی کلیک مصرف شد }
-   */
-  function createAnatomy(opts) {
-    const svgHost = opts.svgHost;
-    const infoHost = opts.infoHost;
-    let selected = null;
-    let system = 'all';
-    let picker = opts.onPick || null;
-    let previewId = null;
-
-    svgHost.innerHTML = bodySvg();
-    const organEls = Array.prototype.slice.call(svgHost.querySelectorAll('.organ'));
-
-    if (opts.chipsHost) {
-      const chips = [{ id: 'all', name: 'همهٔ اندام‌ها' }].concat(SYSTEMS);
-      opts.chipsHost.innerHTML = chips.map(function (c) {
-        return '<button type="button" class="chip" data-system-filter="' + c.id + '" aria-pressed="' + (c.id === 'all') + '">' + c.name + '</button>';
-      }).join('');
-      opts.chipsHost.addEventListener('click', function (e) {
-        const chip = e.target.closest('[data-system-filter]');
-        if (chip) setSystem(chip.dataset.systemFilter);
-      });
-    }
-
-    function paint() {
-      organEls.forEach(function (el) {
-        const id = el.dataset.organ;
-        el.classList.toggle('is-selected', id === selected);
-        el.classList.toggle('is-dim', system !== 'all' && el.dataset.system !== system && id !== selected);
-      });
-    }
-
-    function renderInfo() {
-      const o = selected ? organById(selected) : null;
-      if (!o) {
-        infoHost.innerHTML = '<div class="organ-empty">' + B.icon('info') +
-          '<p>روی یک اندام کلیک یا لمس کنید تا وارد آزمایشگاهش شوید؛ در رایانه با بردن ماوس روی اندام، معرفی آن را هم می‌بینید.</p></div>';
-        return;
-      }
-      const labs = labsFor(o);
-      infoHost.innerHTML = '<div class="organ-info">' +
-        '<span class="tag">' + systemName(o.system) + '</span>' +
-        '<h3>' + o.name + '</h3>' +
-        '<p><strong>جایگاه:</strong> ' + o.location + '</p>' +
-        '<p><strong>کار اصلی:</strong> ' + o.role + '</p>' +
-        '<p class="organ-fact"><strong>آیا می‌دانید؟</strong> ' + o.fact + '</p>' +
-        (labs.length ? '<div class="organ-labs"><a class="btn btn-primary" href="#/organ/' + o.id + '">ورود به آزمایشگاه ' + o.name + ' (' + B.fa(labs.length) + ' آزمایش) ' + B.icon('arrow-left') + '</a></div>'
-          : '<p class="control-hint">برای این اندام هنوز آزمایشگاهی ثبت نشده است.</p>') +
-        '</div>';
-    }
-
-    function renderPreview() {
-      const keep = selected; selected = previewId; renderInfo(); selected = keep;
-    }
-
-    function select(id) {
-      previewId = null;
-      selected = organById(id) ? id : null;
-      paint();
-      renderInfo();
-    }
-
-    function setSystem(id) {
-      system = id;
-      if (opts.chipsHost) {
-        Array.prototype.forEach.call(opts.chipsHost.querySelectorAll('[data-system-filter]'), function (c) {
-          c.setAttribute('aria-pressed', String(c.dataset.systemFilter === id));
-        });
-      }
-      paint();
-    }
-
-    function activate(el) {
-      const id = el.dataset.organ;
-      if (picker && picker(id) === true) return;
-      select(id);
-      if (opts.enter) {
-        if (labsFor(organById(id)).length) {
-          el.classList.add('is-entering');
-          B.toast && B.toast('ورود به آزمایشگاه ' + organById(id).name + '…');
-          setTimeout(function () { location.hash = '#/organ/' + id; }, 280);
-        }
-      }
-    }
-
-    /* برچسب نام اندام کنار ماوس / فوکوس */
-    const tip = document.createElement('div');
-    tip.className = 'organ-tip';
-    tip.hidden = true;
-    tip.setAttribute('aria-hidden', 'true');
-    svgHost.style.position = 'relative';
-    svgHost.appendChild(tip);
-    function showTip(el, x, y) {
-      const o = organById(el.dataset.organ);
-      if (!o) return;
-      tip.textContent = o.name;
-      tip.hidden = false;
-      const r = svgHost.getBoundingClientRect();
-      tip.style.left = Math.max(4, Math.min(r.width - 4, x - r.left)) + 'px';
-      tip.style.top = Math.max(0, y - r.top - 14) + 'px';
-    }
-    svgHost.addEventListener('mousemove', function (e) {
-      const el = e.target.closest && e.target.closest('.organ');
-      if (el) showTip(el, e.clientX, e.clientY); else tip.hidden = true;
-    });
-    svgHost.addEventListener('mouseleave', function () { tip.hidden = true; });
-    svgHost.addEventListener('focusin', function (e) {
-      const el = e.target.closest && e.target.closest('.organ');
-      if (el) { const b = el.getBoundingClientRect(); showTip(el, b.left + b.width / 2, b.top); }
-    });
-    svgHost.addEventListener('focusout', function () { tip.hidden = true; });
-
-    if (opts.enter) {
-      const preview = function (e) {
-        const el = e.target.closest && e.target.closest('.organ');
-        if (el && !selected) { previewId = el.dataset.organ; renderPreview(); }
-      };
-      svgHost.addEventListener('mouseover', preview);
-      svgHost.addEventListener('focusin', preview);
-      svgHost.addEventListener('mouseleave', function () { if (!selected) { previewId = null; renderInfo(); } });
-    }
-
-    svgHost.addEventListener('click', function (e) {
-      const el = e.target.closest('.organ');
-      if (el) activate(el);
-    });
-    svgHost.addEventListener('keydown', function (e) {
-      if (e.key !== 'Enter' && e.key !== ' ') return;
-      const el = e.target.closest('.organ');
-      if (el) { e.preventDefault(); activate(el); }
-    });
-
-    renderInfo();
-
-    return {
-      select: select,
-      setSystem: setSystem,
-      setPicker: function (fn) { picker = fn; },
-      flash: function (id, cls) {
-        const el = svgHost.querySelector('[data-organ="' + id + '"]');
-        if (!el) return;
-        el.classList.add(cls);
-        setTimeout(function () { el.classList.remove(cls); }, 1100);
-      },
-      clearSelection: function () { select(null); }
-    };
+  /* ---------- کارت اندام و پنجرهٔ معرفی ---------- */
+  function cardHTML(o, tag) {
+    const n = labsFor(o).length;
+    return '<' + (tag || 'button type="button"') + ' class="organ-card" data-organ="' + o.id + '" data-system="' + o.system + '">' +
+      '<span class="oc-icon">' + organArt(o.id, 'oc-svg') + '</span><span class="oc-name">' + o.name + '</span>' +
+      '<span class="oc-sys">' + systemName(o.system) + '</span><span class="oc-labs">' + (n ? B.fa(n) + ' آزمایش' : 'معرفی اندام') + '</span></' + (tag || 'button') + '>';
   }
 
-  /* ---------- نمایش در صفحه اصلی ---------- */
+  let dlg = null;
+  B.openOrgan = function (id) {
+    const o = organById(id);
+    if (!o) return;
+    if (!dlg) {
+      dlg = document.createElement('dialog');
+      dlg.className = 'organ-dialog';
+      document.body.appendChild(dlg);
+      dlg.addEventListener('click', function (e) { if (e.target === dlg || e.target.closest('[data-close]')) dlg.close(); });
+    }
+    const labs = labsFor(o);
+    dlg.innerHTML = '<div class="od-art">' + organArt(o.id, 'od-svg') + '</div><div class="od-body">' +
+      '<button type="button" class="od-close" data-close aria-label="بستن">✕</button>' +
+      '<span class="tag">' + systemName(o.system) + '</span><h2>' + o.name + '</h2>' +
+      '<p><strong>جایگاه:</strong> ' + o.location + '</p><p><strong>کار اصلی:</strong> ' + o.role + '</p>' +
+      '<p class="organ-fact"><strong>آیا می‌دانید؟</strong> ' + o.fact + '</p>' +
+      (labs.length ? '<div class="od-labs"><strong>آزمایشگاه‌ها</strong>' + labs.map(function (e) {
+        return '<a class="btn btn-primary btn-sm" data-close href="#/organ/' + o.id + '/' + e.id + '">' + e.title + '</a>';
+      }).join('') + '</div>' : '<p class="control-hint">آزمایش تعاملی این اندام به‌زودی اضافه می‌شود.</p>') + '</div>';
+    if (dlg.showModal) { if (!dlg.open) dlg.showModal(); } else dlg.setAttribute('open', '');
+  };
+
+  /* ---------- بخش اندام‌ها در صفحهٔ اصلی ---------- */
   B.mountAnatomy = function (host) {
     if (!host) return null;
-    const cards = ORGANS.map(function (o) {
-      const labs = labsFor(o);
-      return '<a class="organ-card" href="#/organ/' + o.id + '" data-organ="' + o.id + '" data-system="' + o.system + '">' +
-        '<span class="oc-icon"><svg class="oc-svg" role="img" aria-label="' + o.name + '" data-shape="' + o.id + '">' + o.shape + '</svg></span>' +
-        '<span class="oc-name">' + o.name + '</span>' +
-        '<span class="oc-sys">' + systemName(o.system) + '</span>' +
-        '<span class="oc-labs">' + (labs.length ? B.fa(labs.length) + ' آزمایش' : 'به‌زودی') + '</span>' +
-        '</a>';
-    }).join('');
-    host.innerHTML =
-      '<div class="anatomy-card organ-cards">' +
-      '<div class="chips" data-an="chips" role="group" aria-label="فیلتر اندام‌ها بر اساس دستگاه"></div>' +
-      '<div class="organ-card-grid" data-an="grid">' + cards + '</div>' +
-      '<p class="control-hint">یک اندام را انتخاب کنید تا وارد آزمایشگاهش شوید.</p>' +
-      '</div>';
-
-    /* هر آیکون را دور شکل خودش قاب می‌گیریم (شکل‌ها در دستگاه مختصات کل بدن کشیده شده‌اند) */
-    host.querySelectorAll('svg.oc-svg').forEach(function (svg) {
-      try {
-        const bb = svg.getBBox();
-        const side = Math.max(bb.width, bb.height, 30) + 6;
-        const cx = bb.x + bb.width / 2, cy = bb.y + bb.height / 2;
-        svg.setAttribute('viewBox', (cx - side / 2) + ' ' + (cy - side / 2) + ' ' + side + ' ' + side);
-      } catch (e) { svg.setAttribute('viewBox', '0 0 260 560'); }
-    });
-
+    host.innerHTML = '<div class="chips" data-an="chips" role="group" aria-label="فیلتر اندام‌ها بر اساس دستگاه"></div>' +
+      '<div class="organ-card-grid" data-an="grid">' + ORGANS.map(function (o) { return cardHTML(o); }).join('') + '</div>';
     const chipsHost = host.querySelector('[data-an="chips"]');
     const grid = host.querySelector('[data-an="grid"]');
-    const chips = [{ id: 'all', name: 'همهٔ اندام‌ها' }].concat(SYSTEMS);
-    chipsHost.innerHTML = chips.map(function (c, i) {
-      return '<button type="button" class="chip' + (i === 0 ? ' is-active' : '') + '" data-sys="' + c.id + '" aria-pressed="' + (i === 0) + '">' + c.name + '</button>';
+    chipsHost.innerHTML = [{ id: 'all', name: 'همه' }].concat(SYSTEMS).map(function (c, i) {
+      return '<button type="button" class="chip" data-sys="' + c.id + '" aria-pressed="' + (i === 0) + '">' + c.name + '</button>';
     }).join('');
     chipsHost.addEventListener('click', function (e) {
       const btn = e.target.closest('button[data-sys]');
       if (!btn) return;
-      chipsHost.querySelectorAll('button').forEach(function (b) {
-        const on = b === btn; b.classList.toggle('is-active', on); b.setAttribute('aria-pressed', on);
-      });
-      grid.querySelectorAll('.organ-card').forEach(function (c) {
-        c.hidden = btn.dataset.sys !== 'all' && c.dataset.system !== btn.dataset.sys;
-      });
+      chipsHost.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(b === btn)); });
+      grid.querySelectorAll('.organ-card').forEach(function (c) { c.hidden = btn.dataset.sys !== 'all' && c.dataset.system !== btn.dataset.sys; });
+    });
+    grid.addEventListener('click', function (e) {
+      const c = e.target.closest('.organ-card');
+      if (c) B.openOrgan(c.dataset.organ);
     });
     return { grid: grid };
   };
 
-  /* ---------- شبیه‌سازی آزمایش «اناتومی» با آزمون ---------- */
+  /** موزاییک تزئینی بالای صفحه */
+  B.mountHeroMosaic = function (host) {
+    if (!host) return;
+    host.innerHTML = '<div class="hero-mosaic">' + ['brain', 'heart', 'lungs', 'eyes', 'liver', 'kidneys', 'stomach', 'ear', 'pancreas'].map(function (id) {
+      return '<button type="button" class="hm-cell" data-organ="' + id + '" aria-label="' + organById(id).name + '">' + organArt(id, 'hm-svg') + '<span>' + organById(id).name + '</span></button>';
+    }).join('') + '</div>';
+    host.addEventListener('click', function (e) { const c = e.target.closest('[data-organ]'); if (c) B.openOrgan(c.dataset.organ); });
+  };
+
+  /* ---------- آزمایش «شناخت اندام‌ها»: آزمون با کارت (بدون پیکر انسان) ---------- */
   function createAnatomySimulation(ctx) {
-    ctx.stage.innerHTML = '<div class="an-svg an-svg-lab" data-an="svg"></div>';
-    ctx.controls.innerHTML =
-      '<div class="control"><span class="control-label">نمایش بر اساس دستگاه</span></div>' +
-      '<div class="chips" data-an="chips" role="group" aria-label="فیلتر اندام‌ها بر اساس دستگاه"></div>' +
-      '<p class="control-hint">روی اندام‌ها کلیک کنید یا با کلید Tab بین آن‌ها بروید و Enter بزنید.</p>';
-    ctx.results.innerHTML =
-      '<div class="an-quiz" data-an="quiz" hidden aria-live="polite"></div>' +
-      '<div data-an="info" aria-live="polite"></div>';
+    ctx.stage.innerHTML = '<div class="an-quiz-stage"><div class="an-prompt" data-an="prompt" aria-live="polite">«شروع آزمون» را بزنید؛ توضیح یک اندام نمایش داده می‌شود و باید کارت درست را پیدا کنید. یا برای مطالعه روی هر کارت کلیک کنید.</div><div class="organ-card-grid" data-an="grid"></div></div>';
+    ctx.controls.innerHTML = '<p class="control-hint">آزمون از توضیح کار اندام شروع می‌شود؛ نام اندام را از روی کارت‌ها انتخاب کنید.</p>';
+    ctx.results.innerHTML = '<div data-an="score"><p class="control-hint">هنوز آزمونی شروع نشده است.</p></div>';
+    const grid = ctx.stage.querySelector('[data-an="grid"]');
+    const prompt = ctx.stage.querySelector('[data-an="prompt"]');
+    const scoreEl = ctx.results.querySelector('[data-an="score"]');
+    grid.innerHTML = ORGANS.map(function (o) { return cardHTML(o); }).join('');
+    let queue = [], index = 0, score = 0, playing = false, locked = false, timer = 0;
 
-    const quizEl = ctx.results.querySelector('[data-an="quiz"]');
-    const api = createAnatomy({
-      svgHost: ctx.stage.querySelector('[data-an="svg"]'),
-      chipsHost: ctx.controls.querySelector('[data-an="chips"]'),
-      infoHost: ctx.results.querySelector('[data-an="info"]')
-    });
-
-    let queue = [];
-    let index = 0;
-    let score = 0;
-    let playing = false;
-    let locked = false;
-    let timer = 0;
-
-    function shuffle(list) {
-      const a = list.slice();
-      for (let i = a.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        const t = a[i]; a[i] = a[j]; a[j] = t;
-      }
-      return a;
-    }
-
-    function showQuestion() {
+    function shuffle(l) { const a = l.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+    function flash(id, cls) { const el = grid.querySelector('[data-organ="' + id + '"]'); if (!el) return; el.classList.add(cls); setTimeout(function () { el.classList.remove(cls); }, 1100); }
+    function ask() {
       const o = organById(queue[index]);
-      quizEl.hidden = false;
-      quizEl.innerHTML = '<p class="quiz-progress">سؤال ' + fa(index + 1) + ' از ' + fa(queue.length) + ' &nbsp;|&nbsp; امتیاز: ' + fa(score) + '</p>' +
-        '<p class="quiz-ask">روی «<strong>' + o.name + '</strong>» کلیک کنید.</p>';
+      prompt.innerHTML = '<span class="quiz-progress">سؤال ' + fa(index + 1) + ' از ' + fa(queue.length) + '</span>کدام اندام؟ «' + o.role.split('.')[0] + '.»';
+      scoreEl.innerHTML = '<p class="quiz-progress">امتیاز: ' + fa(score) + ' از ' + fa(index) + '</p>';
     }
-
     function finish() {
-      playing = false;
-      ctx.setRunning(false);
-      quizEl.hidden = false;
+      playing = false; ctx.setRunning(false);
       const pct = Math.round(score / queue.length * 100);
-      quizEl.innerHTML = '<p class="quiz-ask">آزمون تمام شد: امتیاز شما <strong>' + fa(score) + ' از ' + fa(queue.length) + '</strong> (' + fa(pct) + '٪)</p>' +
-        '<p class="control-hint">' + (pct >= 80 ? 'آفرین! اندام‌ها را خوب می‌شناسید.' : 'کارت‌های اطلاعات اندام‌ها را دوباره بخوانید و دوباره امتحان کنید.') + '</p>';
-      api.setPicker(null);
+      prompt.textContent = 'آزمون تمام شد.';
+      scoreEl.innerHTML = '<p class="quiz-ask">امتیاز شما: <strong>' + fa(score) + ' از ' + fa(queue.length) + '</strong> (' + fa(pct) + '٪)</p><p class="control-hint">' + (pct >= 80 ? 'آفرین! اندام‌ها را خوب می‌شناسید.' : 'کارت‌ها را بخوانید و دوباره امتحان کنید.') + '</p>';
     }
-
-    function pick(id) {
-      if (!playing) return false;
-      if (locked) return true;
-      const target = queue[index];
+    grid.addEventListener('click', function (e) {
+      const c = e.target.closest('.organ-card');
+      if (!c) return;
+      if (!playing) { B.openOrgan(c.dataset.organ); return; }
+      if (locked) return;
       locked = true;
-      if (id === target) {
-        score++;
-        api.flash(id, 'is-correct');
-        ctx.notify('درست است!');
-      } else {
-        api.flash(id, 'is-wrong');
-        api.flash(target, 'is-correct');
-        ctx.notify('این «' + organById(id).name + '» بود؛ پاسخ درست: «' + organById(target).name + '».');
-      }
-      timer = setTimeout(function () {
-        locked = false;
-        index++;
-        if (index >= queue.length) finish(); else showQuestion();
-      }, 1200);
-      return true;
-    }
-
-    api.setPicker(null);
-
+      const id = c.dataset.organ, target = queue[index];
+      if (id === target) { score++; flash(id, 'is-correct'); ctx.notify('درست است!'); }
+      else { flash(id, 'is-wrong'); flash(target, 'is-correct'); ctx.notify('پاسخ درست: «' + organById(target).name + '».'); }
+      timer = setTimeout(function () { locked = false; index++; if (index >= queue.length) finish(); else ask(); }, 1200);
+    });
+    function halt() { clearTimeout(timer); playing = false; locked = false; ctx.setRunning(false); }
     return {
-      start: function () {
-        clearTimeout(timer);
-        locked = false;
-        queue = shuffle(ORGANS.map(function (o) { return o.id; }));
-        index = 0;
-        score = 0;
-        playing = true;
-        api.clearSelection();
-        api.setSystem('all');
-        api.setPicker(pick);
-        ctx.setRunning(true);
-        showQuestion();
-      },
-      stop: function () {
-        clearTimeout(timer);
-        playing = false;
-        locked = false;
-        api.setPicker(null);
-        quizEl.hidden = true;
-        ctx.setRunning(false);
-      },
-      reset: function () {
-        clearTimeout(timer);
-        playing = false;
-        locked = false;
-        api.setPicker(null);
-        quizEl.hidden = true;
-        api.setSystem('all');
-        api.clearSelection();
-        ctx.setRunning(false);
-      },
+      start: function () { clearTimeout(timer); locked = false; queue = shuffle(ORGANS.map(function (o) { return o.id; })).slice(0, 10); index = 0; score = 0; playing = true; ctx.setRunning(true); ask(); },
+      stop: function () { halt(); prompt.textContent = 'آزمون متوقف شد.'; },
+      reset: function () { halt(); prompt.textContent = '«شروع آزمون» را بزنید یا روی هر کارت کلیک کنید.'; scoreEl.innerHTML = '<p class="control-hint">هنوز آزمونی شروع نشده است.</p>'; },
       destroy: function () { clearTimeout(timer); }
     };
   }

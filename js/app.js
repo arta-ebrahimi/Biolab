@@ -272,7 +272,7 @@
       }).join('') + '</div>' : '';
     return '<div class="organ-banner"><div class="organ-banner-top"><span class="organ-dot" aria-hidden="true"></span>' +
       '<span>آزمایشگاه <strong>' + o.name + '</strong> <span class="organ-sub">— ' + B.fa(labs.length) + ' آزمایش</span></span>' +
-      '<a class="chip" href="#/" data-scroll="top">بازگشت به بدن انسان</a></div>' + tabs +
+      '<a class="chip" href="#/" data-scroll="organs">همهٔ اندام‌ها</a></div>' + tabs +
       '<p class="organ-role">' + o.role + '</p></div>';
   }
 
@@ -434,7 +434,9 @@
     else if (om) {
       const labs = B.labsForOrgan ? B.labsForOrgan(om[1]) : [];
       const target = labs.filter(function (e) { return e.id === om[2]; })[0] || labs[0];
-      if (target) showExperiment(target.id, om[1]); else showNotFound();
+      if (target) showExperiment(target.id, om[1]);
+      else if (B.openOrgan && B.getOrgans().some(function (x) { return x.id === om[1]; })) { pendingScroll = 'organs'; showHome(); B.openOrgan(om[1]); }
+      else showNotFound();
     } else showHome();
 
     // مشخص کردن بخش فعال در منو
@@ -526,7 +528,8 @@
     renderFooter();
     bindEvents();
     try {
-      if (B.mountAnatomy) B.mountAnatomy($('#hero-anatomy'));
+      if (B.mountAnatomy) B.mountAnatomy($('#organ-cards'));
+      if (B.mountHeroMosaic) B.mountHeroMosaic($('#hero-anatomy'));
     } catch (err) {
       console.error('BioLab:', err);
     }

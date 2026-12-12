@@ -1008,3 +1008,37 @@ input[type="range"] { flex: 1; min-width: 0; height: 28px; accent-color: var(--g
 .organ-card[data-organ="spinal-cord"] .oc-svg { transform: rotate(90deg) scale(.9); }
 .oc-labs { font-weight: 600; color: #1f7a45; }
 .organ-card[data-organ="spinal-cord"] .oc-svg path, .organ-card[data-organ="spinal-cord"] .oc-svg line { stroke-width: 10; }
+
+/* ===== BioLab v2: اندام‌ها، پنجرهٔ معرفی، چیدمان و رفع باگ‌ها ===== */
+#exp-title:focus, #exp-title:focus-visible, #main:focus { outline: none; box-shadow: none; }
+.hero-grid { align-items: center; }
+.hero-mosaic { display: grid; grid-template-columns: repeat(3, 1fr); gap: .8rem; max-width: 460px; margin-inline: auto; }
+.hm-cell { display: flex; flex-direction: column; align-items: center; gap: .2rem; padding: .7rem .4rem .5rem; border: 1px solid #d5e5dc; border-radius: 18px; background: linear-gradient(160deg, #fff, #eaf4ee); font: inherit; font-size: .85rem; font-weight: 700; color: #17382a; cursor: pointer; transition: transform .2s, box-shadow .2s; }
+.hm-cell:hover, .hm-cell:focus-visible { transform: translateY(-4px) rotate(-1deg); box-shadow: 0 12px 24px -12px rgba(20, 90, 55, .5); }
+.hm-svg { width: 100%; max-width: 92px; aspect-ratio: 1; }
+.oa-svg, .oc-svg, .od-svg { overflow: visible; }
+.oc-icon { height: 92px; }
+.oc-svg { width: 76px; height: 76px; }
+button.organ-card { font: inherit; text-align: start; cursor: pointer; }
+.organ-card.is-correct { border-color: #1f9d55; box-shadow: 0 0 0 3px rgba(31, 157, 85, .35); }
+.organ-card.is-wrong { border-color: #d64545; box-shadow: 0 0 0 3px rgba(214, 69, 69, .3); }
+.organ-card[data-organ="spinal-cord"] .oc-svg { transform: none; }
+.organ-card[data-organ="spinal-cord"] .oc-svg path { stroke-width: inherit; }
+#organ-cards .chips { margin-bottom: 1rem; }
+.an-quiz-stage { padding: 1rem; }
+.an-prompt { background: #eef7f1; border: 1px solid #cfe5d6; border-radius: 14px; padding: .9rem 1.1rem; margin-bottom: 1rem; line-height: 1.9; }
+.an-prompt .quiz-progress { display: block; font-size: .8rem; color: #55655d; }
+.lab-stage:has(.an-quiz-stage) { background: #fff; min-height: 0; }
+.organ-dialog { border: 0; border-radius: 22px; padding: 0; width: min(760px, 94vw); max-height: 90vh; overflow: auto; box-shadow: 0 30px 80px -20px rgba(0, 0, 0, .45); font-family: inherit; }
+.organ-dialog::backdrop { background: rgba(10, 30, 20, .55); backdrop-filter: blur(3px); }
+.organ-dialog[open] { display: grid; grid-template-columns: 1fr 1.4fr; animation: odIn .25s ease; }
+@keyframes odIn { from { opacity: 0; transform: translateY(14px) scale(.97); } }
+.od-art { display: grid; place-items: center; padding: 1.5rem; background: radial-gradient(circle at 50% 35%, #fff, #dcece3); }
+.od-svg { width: 100%; max-width: 220px; }
+.od-body { padding: 1.4rem 1.5rem 1.5rem; position: relative; line-height: 1.9; }
+.od-body h2 { margin: .3rem 0 .6rem; }
+.od-close { position: absolute; inset-block-start: .7rem; inset-inline-end: .8rem; border: 0; background: #eef3f0; width: 34px; height: 34px; border-radius: 50%; font-size: 1rem; cursor: pointer; }
+.od-labs { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-top: .8rem; }
+.od-labs strong { width: 100%; }
+@media (max-width: 640px) { .organ-dialog[open] { grid-template-columns: 1fr; } .od-svg { max-width: 150px; } .hero-mosaic { gap: .5rem; } }
+@media (prefers-reduced-motion: reduce) { .organ-dialog[open], .hm-cell { animation: none; transition: none; } }
